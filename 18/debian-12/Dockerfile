@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.base.name="docker.io/bitnami/minideb:bookworm" \
       org.opencontainers.image.source="https://github.com/bitnami/containers/tree/main/bitnami/odoo" \
       org.opencontainers.image.title="odoo" \
       org.opencontainers.image.vendor="Broadcom, Inc." \
-      org.opencontainers.image.version="18.0.20261116"
+      org.opencontainers.image.version="18.0.20261123"
 
 ENV OS_ARCH="${TARGETARCH:-amd64}" \
     OS_FLAVOUR="debian-12" \
@@ -42,15 +42,15 @@ RUN --mount=type=secret,id=downloads_url,env=SECRET_DOWNLOADS_URL \
       tar -zxf "${COMPONENT}.tar.gz" -C /opt/bitnami --strip-components=2 --no-same-owner ; \
       rm -rf "${COMPONENT}".tar.gz{,.sha256} ; \
     done
-RUN curl -sSLf "https://nightly.odoo.com/18.0/nightly/tgz/odoo_18.0.20261116.tar.gz" -o /tmp/odoo-source.tar.gz \
-    && echo "e81d65ebbfdce5b622b40768f819c09c20c1ed2af378c495feab0154004da031  /tmp/odoo-source.tar.gz" | sha256sum -c - \
+RUN curl -sSLf "https://nightly.odoo.com/18.0/nightly/tgz/odoo_18.0.20261123.tar.gz" -o /tmp/odoo-source.tar.gz \
+    && echo "0a4a0549c8b17777e29f324bd946a4689181b0acc0168cdc7bef9bc1853be6c3  /tmp/odoo-source.tar.gz" | sha256sum -c - \
     && tar -xzf /tmp/odoo-source.tar.gz -C /tmp \
     && rm /tmp/odoo-source.tar.gz \
     && rm -rf /opt/bitnami/odoo/lib/odoo /opt/bitnami/odoo/lib/odoo-*.egg-info \
-    && cp -a /tmp/odoo-18.0.post20261116/odoo /opt/bitnami/odoo/lib/odoo \
-    && cp -a /tmp/odoo-18.0.post20261116/odoo.egg-info /opt/bitnami/odoo/lib/odoo-18.0.post20261116-py3.12.egg-info \
-    && /opt/bitnami/odoo/venv/bin/pip install --no-cache-dir -r /tmp/odoo-18.0.post20261116/requirements.txt \
-    && rm -rf /tmp/odoo-18.0.post20261116
+    && cp -a /tmp/odoo-18.0.post20261123/odoo /opt/bitnami/odoo/lib/odoo \
+    && cp -a /tmp/odoo-18.0.post20261123/odoo.egg-info /opt/bitnami/odoo/lib/odoo-18.0.post20261123-py3.12.egg-info \
+    && /opt/bitnami/odoo/venv/bin/pip install --no-cache-dir -r /tmp/odoo-18.0.post20261123/requirements.txt \
+    && rm -rf /tmp/odoo-18.0.post20261123
 RUN apt-get update && apt-get upgrade -y && \
     apt-get clean && rm -rf /var/lib/apt/lists /var/cache/apt/archives
 RUN find / -perm /6000 -type f -exec chmod a-s {} \; || true
@@ -65,7 +65,7 @@ RUN curl -sLO "https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6
 
 COPY rootfs /
 RUN /opt/bitnami/scripts/odoo/postunpack.sh
-ENV APP_VERSION="18.0.20261116" \
+ENV APP_VERSION="18.0.20261123" \
     BITNAMI_APP_NAME="odoo" \
     IMAGE_REVISION="7" \
     PATH="/opt/bitnami/python/bin:/opt/bitnami/common/bin:/opt/bitnami/postgresql/bin:/opt/bitnami/node/bin:/opt/bitnami/odoo/bin:$PATH"
